@@ -1,0 +1,30 @@
+{
+    "name": "aurastream-local-core",
+    "private": true,
+    "version": "0.1.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "preview": "vite preview",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "@xenova/transformers": "^2.6.0",
+        "dexie": "^4.4.4",
+        "dexie-react-hooks": "^1.1.7",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-dropzone": "^14.4.1"
+    },
+    "devDependencies": {
+        "@types/react": "^18.3.31",
+        "@types/react-dom": "^18.3.7",
+        "@vitejs/plugin-react": "^4.3.1",
+        "typescript": "^5.9.3",
+        "vite": "^5.3.1",
+        "vite-plugin-pwa": "^0.20.5",
+        "vitest": "^1.6.1"
+    }
+}

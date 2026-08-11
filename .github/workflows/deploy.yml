@@ -1,0 +1,35 @@
+# .github/workflows/deploy.yml
+name: "Zero-Cost AuraStream Static Deployment Pipeline"
+
+on:
+  push:
+    branches:
+      - main # Triggers compilation updates immediately when code maps hit the main repository line
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout code framework array"
+        uses: actions/checkout@v4
+
+      - name: "Bootstrap Node.js build runtime ecosystem"
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: "Install core framework dependencies"
+        run: npm ci
+
+      - name: "Compile native optimized PWA production artifact bundle"
+        run: npm run build
+
+      - name: "Publish code bundle straight to Cloudflare Pages Free Core Edge"
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }} # Map your zero-cost key in GitHub repository settings
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: "aurastream-client-core"
+          directory: "dist" # The optimized target directory generated via Vite build routines
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
