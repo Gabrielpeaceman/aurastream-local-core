@@ -5,8 +5,9 @@
         "lib": [
             "DOM",
             "DOM.Iterable",
-            "ES2022"
-        ],
+            "ES2022",
+            "WebWorker"
+        ], /* Added WebWorker library types */
         "module": "ESNext",
         "skipLibCheck": true,
         /* Bundler mode configuration flags */
@@ -15,7 +16,7 @@
         "resolveJsonModule": true,
         "isolatedModules": true,
         "noEmit": true,
-        "jsx": "react-jsx", /* Fixes 'react/jsx-runtime' missing module path errors */
+        "jsx": "react-jsx",
         /* Pure code quality checking rules */
         "strict": true,
         "noUnusedLocals": true,
@@ -25,5 +26,9 @@
     "include": [
         "src",
         "src/vite-env.d.ts"
+, "public/sw.ts"    ],
+    "exclude": [
+        "node_modules",
+        "dist"
     ]
 }

@@ -1,15 +1,15 @@
 // src/pwaRegister.ts
 
 export function registerServiceWorker() {
-  // Check if the current browser framework natively supports background worker layers
-  if ('serviceWorker' in navigator && !import.meta.env.DEV) {
+  if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' })
+      // Points directly to the standalone worker asset in the public root folder
+      navigator.serviceWorker.register('/sw.js')
         .then((registration) => {
-          console.log('[AuraStream PWA] Service Worker registered successfully with scope:', registration.scope);
+          console.log('[AuraStream PWA] Service Worker registered with scope:', registration.scope);
         })
         .catch((error) => {
-          console.error('[AuraStream PWA] Service Worker registration sequence failed:', error);
+          console.error('[AuraStream PWA] Offline Service Worker failed to mount:', error);
         });
     });
   }

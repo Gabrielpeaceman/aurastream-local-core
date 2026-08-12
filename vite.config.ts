@@ -1,51 +1,37 @@
 // vite.config.ts
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { VitePWA } from 'vite-plugin-pwa';
+import { nodePolyfills } from 'vite-plugin-node-polyfills';
+import path from 'path';
 
 export default defineConfig({
   plugins: [
     react(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: 'auto',
-      workbox: {
-        // Cache all core application UI structural assets permanently on client disk
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        navigateFallback: 'index.html',
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 }
-            }
-          }
-        ]
+    nodePolyfills({
+      globals: {
+        Buffer: true,
+        global: true,
+        process: true,
       },
-      manifest: {
-        name: 'AuraStream Local Core',
-        short_name: 'AuraStream',
-        description: 'The Open-Network Offline Music Ecosystem',
-        theme_color: '#0f172a',
-        background_color: '#020617',
-        display: 'standalone',
-        orientation: 'portrait-primary',
-        icons: [
-          {
-            src: 'pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: 'pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable'
-          }
-        ]
-      }
-    })
-  ]
+      protocolImports: true,
+    }),
+  ],
+  resolve: {
+    alias: {
+      // Directs the broken WebTorrent crypto and server-only DHT networking imports safely into our local empty shield file
+      './mse.js': path.resolve(__dirname, 'src/emptyShim.ts'),
+      '../util/crypto.js': path.resolve(__dirname, 'src/emptyShim.ts'),
+      'bittorrent-dht': path.resolve(__dirname, 'src/emptyShim.ts')
+    }
+  },
+  build: {
+    target: 'es2022',
+    minify: 'esbuild',
+    sourcemap: false,
+    outDir: 'dist',
+    assetsDir: 'assets',
+    commonjsOptions: {
+      transformMixedEsModules: true,
+    }
+  }
 });
